@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.config import get_settings
+from app.routers import auth
 
 settings = get_settings()
 
@@ -10,8 +11,10 @@ app = FastAPI(
         "Track job and internship applications: companies, application "
         "status pipeline, contacts, reminders and funnel statistics."
     ),
-    version="0.1.0",
+    version="0.2.0",
 )
+
+app.include_router(auth.router)
 
 
 @app.get("/", tags=["meta"])

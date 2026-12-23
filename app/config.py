@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://jobtracker:jobtracker@localhost:5432/jobtracker"
     )
-    jwt_secret: str = "dev-only-change-me"
+    jwt_secret: str = "dev-only-change-me-in-production-please"
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60 * 24
 
