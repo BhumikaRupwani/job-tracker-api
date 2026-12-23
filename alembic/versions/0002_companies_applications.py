@@ -8,6 +8,7 @@ Create Date: 2026-12-23
 from typing import Sequence, Union
 
 import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql
 
 from alembic import op
 
@@ -25,6 +26,20 @@ status_enum = sa.Enum(
     "rejected",
     "withdrawn",
     name="application_status",
+)
+
+# The enum type is created explicitly in upgrade(); the table column
+# must not try to create it again.
+status_column_type = postgresql.ENUM(
+    "saved",
+    "applied",
+    "screening",
+    "interview",
+    "offer",
+    "rejected",
+    "withdrawn",
+    name="application_status",
+    create_type=False,
 )
 
 
@@ -60,7 +75,7 @@ def upgrade() -> None:
         sa.Column("role_title", sa.String(length=200), nullable=False),
         sa.Column("job_url", sa.String(length=1000), nullable=True),
         sa.Column("source", sa.String(length=100), nullable=True),
-        sa.Column("status", status_enum, nullable=False),
+        sa.Column("status", status_column_type, nullable=False),
         sa.Column("applied_date", sa.Date(), nullable=True),
         sa.Column("deadline", sa.Date(), nullable=True),
         sa.Column("salary_range", sa.String(length=100), nullable=True),
