@@ -31,3 +31,15 @@ def client():
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+def auth_headers(client, email="bhumika@example.com"):
+    client.post(
+        "/auth/register",
+        json={"email": email, "password": "correct-horse-battery"},
+    )
+    token = client.post(
+        "/auth/login",
+        json={"email": email, "password": "correct-horse-battery"},
+    ).json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}

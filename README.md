@@ -5,7 +5,7 @@ companies, an application status pipeline, contacts, reminders and funnel
 statistics. Built with FastAPI and PostgreSQL, with JWT authentication,
 Alembic migrations, a pytest suite and GitHub Actions CI.
 
-> Status: in development (Day 2 — JWT auth with register/login/me, Alembic migrations). Resources
+> Status: in development (Day 3 — JWT auth, companies & applications CRUD with owner isolation). Resources
 > land over the coming days; see the build plan in the repo history.
 
 ## Quick start
