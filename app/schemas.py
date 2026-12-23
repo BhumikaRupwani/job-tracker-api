@@ -117,3 +117,64 @@ class StatusEventResponse(BaseModel):
     old_status: ApplicationStatus | None
     new_status: ApplicationStatus
     changed_at: datetime
+
+
+class ContactCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    role: str | None = Field(default=None, max_length=200)
+    email: EmailStr | None = None
+    linkedin_url: str | None = Field(default=None, max_length=500)
+
+
+class ContactResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    company_id: int
+    name: str
+    role: str | None
+    email: str | None
+    linkedin_url: str | None
+    created_at: datetime
+
+
+class ReminderCreate(BaseModel):
+    remind_at: datetime
+    message: str = Field(min_length=1, max_length=500)
+
+
+class ReminderUpdate(BaseModel):
+    remind_at: datetime | None = None
+    message: str | None = Field(
+        default=None, min_length=1, max_length=500
+    )
+    done: bool | None = None
+
+
+class ReminderResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    application_id: int
+    remind_at: datetime
+    message: str
+    done: bool
+    created_at: datetime
+
+
+class StatsOverview(BaseModel):
+    total_applications: int
+    by_status: dict[str, int]
+    applications_last_4_weeks: list[dict]
+    response_rate: float
+    interview_rate: float
+
+
+class FunnelStage(BaseModel):
+    stage: str
+    applications: int
+    conversion_from_previous: float | None
+
+
+class StatsFunnel(BaseModel):
+    stages: list[FunnelStage]
