@@ -15,7 +15,7 @@ app = FastAPI(
         "Register, log in to get a JWT, then click **Authorize** and "
         "paste the token to try the endpoints."
     ),
-    version="0.6.0",
+    version="1.0.0",
     openapi_tags=[
         {"name": "auth", "description": "Registration, login, profile"},
         {"name": "companies", "description": "Companies you apply to"},

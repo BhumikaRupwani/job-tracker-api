@@ -10,7 +10,9 @@ Built to demonstrate clean backend engineering: JWT authentication,
 owner-scoped data access, relational modelling with migrations,
 filtering/search/pagination, and a tested, CI-backed codebase.
 
-**Live demo:** _coming soon_ · **Interactive docs:** `/docs` on the running API
+**Live demo:** https://job-tracker-api-bhumika.onrender.com · **Interactive docs:** https://job-tracker-api-bhumika.onrender.com/docs
+
+Try it with the seeded demo account: `demo@example.com` / `demo-password` (log in via `POST /auth/login`, then use the Authorize button in the docs). Free-tier hosting may take up to a minute to wake on the first request.
 
 ## Tech stack
 
