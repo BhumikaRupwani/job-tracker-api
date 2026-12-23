@@ -55,6 +55,21 @@ class CompanyResponse(BaseModel):
 
 
 class ApplicationCreate(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "company_id": 1,
+                    "role_title": "Software Engineering Intern",
+                    "source": "LinkedIn",
+                    "status": "applied",
+                    "applied_date": "2026-12-23",
+                    "deadline": "2027-01-15",
+                }
+            ]
+        }
+    )
+
     company_id: int
     role_title: str = Field(min_length=1, max_length=200)
     job_url: str | None = Field(default=None, max_length=1000)
