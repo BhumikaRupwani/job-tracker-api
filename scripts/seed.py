@@ -37,7 +37,6 @@ def seed() -> None:
         user = User(
             email=DEMO_EMAIL,
             password_hash=hash_password("demo-password"),
-            full_name="Demo User",
         )
         db.add(user)
         db.flush()
