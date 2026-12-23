@@ -96,3 +96,24 @@ class ApplicationResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
 
+
+
+class ApplicationPage(BaseModel):
+    items: list[ApplicationResponse]
+    total: int
+    limit: int
+    offset: int
+
+
+class StatusUpdate(BaseModel):
+    status: ApplicationStatus
+
+
+class StatusEventResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    application_id: int
+    old_status: ApplicationStatus | None
+    new_status: ApplicationStatus
+    changed_at: datetime

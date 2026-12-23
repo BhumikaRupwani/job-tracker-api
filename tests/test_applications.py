@@ -28,14 +28,15 @@ def test_application_crud(client):
     application_id = body["id"]
 
     listed = client.get("/applications", headers=headers)
-    assert len(listed.json()) == 1
+    assert listed.json()["total"] == 1
+    assert len(listed.json()["items"]) == 1
 
     updated = client.patch(
         f"/applications/{application_id}",
-        json={"status": "interview"},
+        json={"status": "screening"},
         headers=headers,
     )
-    assert updated.json()["status"] == "interview"
+    assert updated.json()["status"] == "screening"
 
     assert (
         client.delete(
@@ -43,7 +44,7 @@ def test_application_crud(client):
         ).status_code
         == 204
     )
-    assert client.get("/applications", headers=headers).json() == []
+    assert client.get("/applications", headers=headers).json()["items"] == []
 
 
 def test_application_defaults_to_saved(client):
@@ -71,7 +72,7 @@ def test_application_isolation_between_users(client):
         client, owner, company_id
     ).json()["id"]
 
-    assert client.get("/applications", headers=other).json() == []
+    assert client.get("/applications", headers=other).json()["items"] == []
     assert (
         client.get(
             f"/applications/{application_id}", headers=other

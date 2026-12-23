@@ -11,7 +11,7 @@ app = FastAPI(
         "Track job and internship applications: companies, application "
         "status pipeline, contacts, reminders and funnel statistics."
     ),
-    version="0.3.0",
+    version="0.4.0",
 )
 
 app.include_router(auth.router)

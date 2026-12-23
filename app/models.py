@@ -88,3 +88,32 @@ class Application(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
     )
+
+
+class StatusEvent(Base):
+    __tablename__ = "status_events"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    application_id: Mapped[int] = mapped_column(
+        ForeignKey("applications.id", ondelete="CASCADE"),
+        index=True,
+        nullable=False,
+    )
+    old_status: Mapped[ApplicationStatus | None] = mapped_column(
+        SAEnum(
+            ApplicationStatus,
+            name="application_status",
+            values_callable=lambda e: [m.value for m in e],
+        )
+    )
+    new_status: Mapped[ApplicationStatus] = mapped_column(
+        SAEnum(
+            ApplicationStatus,
+            name="application_status",
+            values_callable=lambda e: [m.value for m in e],
+        ),
+        nullable=False,
+    )
+    changed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
